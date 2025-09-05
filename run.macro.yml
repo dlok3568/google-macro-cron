@@ -1,0 +1,14 @@
+name: Run Google Macro Daily
+
+on:
+  schedule:
+    # Runs every day at 22:00 UTC (adjust below if you want local time)
+    - cron: "0 14 * * *"   # <-- 14 UTC = 22:00 Malaysia Time (UTC+8)
+
+jobs:
+  run-macro:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call Google Apps Script Web App
+        run: |
+          curl -s "https://script.google.com/macros/s/AKfycbz3l6uFRTcGSEE1x9S_a4_pf4NwBtQhID1prmmGdl3vlx31Of8lplTMlWJQ4u3DoH0B/exec"
